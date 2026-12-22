@@ -1291,3 +1291,27 @@ body:has(.menu) .cabecalho__cta {
 /* o pacote fica embaixo no quadro do vídeo: cortar sempre por cima */
 .planos__video .video-loop__poster,
 .planos__video .video-loop__video { object-position: 50% 100%; }
+
+/* ---------- fotos das linhas: o fundo da faixa é o mesmo da foto ---------- */
+.secao.linhas { padding-block: 0; }
+.linhas__faixa { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.linhas__faixa--clara { background: #e3d3bc; color: var(--espresso); }
+.linhas__faixa--escura { background: #170f08; color: var(--papel); }
+.linhas__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.linhas__titulo { margin-top: 2rem; font-family: var(--fonte-display); font-size: 1.6rem; }
+.linhas__faixa--escura .linhas__titulo { margin-top: 0; }
+.linhas__texto { margin: 0.35rem 0 0.5rem; max-width: 60ch; }
+.linhas__par { display: grid; gap: 0.5rem; }
+/* no celular a foto vai de borda a borda, para os pacotes ficarem maiores */
+@media (max-width: 899px) {
+  .linhas__foto { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
+}
+@media (min-width: 900px) { .linhas__par { grid-template-columns: 1fr 1fr; } }

@@ -10,6 +10,7 @@ import { ComoFunciona } from './sections/ComoFunciona'
 import { Planos } from './sections/Planos'
 import { Loja } from './sections/Loja'
 import { GradeCafes } from './sections/GradeCafes'
+import { Linhas } from './sections/Linhas'
 import { Sobre } from './sections/Sobre'
 import { Duvidas } from './sections/Duvidas'
 import { Rodape } from './sections/Rodape'
@@ -67,6 +68,7 @@ export default function App() {
         <ComoFunciona />
         <Planos />
         <Loja />
+        <Linhas />
         <GradeCafes />
         <Sobre />
         <Duvidas />
