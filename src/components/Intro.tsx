@@ -10,7 +10,7 @@ import { Logo } from './Logo'
 const CHAVE = 'cabral-abertura-vista'
 
 /**
- * Abertura curta (≤ 2,5 s), só na primeira visita da sessão, pulável.
+ * Abertura curta (≤ 5 s), só na primeira visita da sessão, pulável.
  * Usa o vídeo do Gemini se existir; senão, grãos caindo feitos em código.
  */
 export function Intro() {
@@ -69,14 +69,14 @@ export function Intro() {
     if (usarVideo && video.current) {
       const v = video.current
       const prep = () => {
-        // o vídeo tem ~8 s em câmera lenta: acelera para caber em ~1,7 s
-        if (v.duration && isFinite(v.duration)) v.playbackRate = Math.min(4, Math.max(1, v.duration / 1.9))
+        // o vídeo tem ~8 s em câmera lenta: acelera para caber em ~4 s
+        if (v.duration && isFinite(v.duration)) v.playbackRate = Math.min(4, Math.max(1, v.duration / 4.2))
       }
       v.addEventListener('loadedmetadata', prep)
       prep()
       v.play().catch(() => setUsarVideo(false))
-      t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, 1.3)
-      t.to(raiz.current, { yPercent: -100, duration: 0.7, ease: 'expo.inOut' }, 1.85)
+      t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 1.1)
+      t.to(raiz.current, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 3.9)
     } else {
       q('.intro__grao').forEach((g, i) => {
         const d = graos[i]
@@ -84,7 +84,7 @@ export function Intro() {
       })
       t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'expo.out' }, 0.55)
       t.to(q('.intro__frase'), { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0.8)
-      t.to(raiz.current, { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, 1.65)
+      t.to(raiz.current, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 3.4)
     }
 
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && pular()

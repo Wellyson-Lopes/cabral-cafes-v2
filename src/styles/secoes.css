@@ -1315,3 +1315,6 @@ body:has(.menu) .cabecalho__cta {
   .linhas__foto { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); }
 }
 @media (min-width: 900px) { .linhas__par { grid-template-columns: 1fr 1fr; } }
+
+/* disco escuro atrás da logo da abertura: ela não se perde no meio dos grãos */
+.intro__logo { width: 11rem; height: 11rem; display: grid; place-items: center; border-radius: 50%; background: rgb(29 18 11 / 0.88); }
