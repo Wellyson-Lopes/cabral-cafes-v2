@@ -1317,4 +1317,5 @@ body:has(.menu) .cabecalho__cta {
 @media (min-width: 900px) { .linhas__par { grid-template-columns: 1fr 1fr; } }
 
 /* disco escuro atrás da logo da abertura: ela não se perde no meio dos grãos */
-.intro__logo { width: 11rem; height: 11rem; display: grid; place-items: center; border-radius: 50%; background: rgb(29 18 11 / 0.88); }
+.intro__logo { width: min(86vw, 24rem, 70svh); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: rgb(29 18 11 / 0.9); box-shadow: 0 0 60px 20px rgb(29 18 11 / 0.55); }
+.intro__logo img { width: 68%; height: auto; }

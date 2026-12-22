@@ -5,7 +5,6 @@ import { liberarRolagem, pararRolagem } from '../lib/scroll'
 import { movimentoReduzido, semente } from '../lib/util'
 import { useApp } from '../lib/contexto'
 import { Grao, COR_GRAO } from './Arte'
-import { Logo } from './Logo'
 
 const CHAVE = 'cabral-abertura-vista'
 
@@ -70,19 +69,19 @@ export function Intro() {
       const v = video.current
       const prep = () => {
         // o vídeo tem ~8 s em câmera lenta: acelera para caber em ~4 s
-        if (v.duration && isFinite(v.duration)) v.playbackRate = Math.min(4, Math.max(1, v.duration / 4.2))
+        if (v.duration && isFinite(v.duration)) v.playbackRate = Math.min(4, Math.max(1, v.duration / 4.6))
       }
       v.addEventListener('loadedmetadata', prep)
       prep()
       v.play().catch(() => setUsarVideo(false))
-      t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 1.1)
-      t.to(raiz.current, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 3.9)
+      t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, 0.2)
+      t.to(raiz.current, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 4.3)
     } else {
       q('.intro__grao').forEach((g, i) => {
         const d = graos[i]
         t.fromTo(g, { y: '-20vh', rotate: d.r }, { y: '115vh', rotate: d.r + 220, duration: 1.4 + d.s * 0.2, ease: 'power1.in' }, d.atraso * 0.8)
       })
-      t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'expo.out' }, 0.55)
+      t.to(q('.intro__logo'), { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, 0.1)
       t.to(q('.intro__frase'), { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0.8)
       t.to(raiz.current, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, 3.4)
     }
@@ -116,7 +115,7 @@ export function Intro() {
       )}
       <div className="intro__centro">
         <div className="intro__logo">
-          <Logo tamanho={132} />
+          <img src={`${import.meta.env.BASE_URL}assets/logo-completa.webp`} alt="Cabral Cafés" width={500} height={483} />
         </div>
         {!usarVideo && <p className="intro__frase">Para os Apreciadores</p>}
       </div>
