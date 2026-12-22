@@ -7,7 +7,7 @@
  */
 import presentes from 'virtual:assets-presentes'
 
-const NN = ['01', '02', '03', '04', '05', '06']
+const NN = ['01', '02', '03', '04', '05', '06', '07', '08']
 
 export const NOMES = {
   logo: ['logo'],
@@ -20,11 +20,7 @@ export const NOMES = {
     'grao-escura-1', 'grao-escura-2', 'grao-escura-3',
     'grao-verde', 'cereja-cafe',
   ],
-  ingredientes: [
-    'ing-01-mel', 'ing-01-pessego', 'ing-02-castanha', 'ing-02-chocolate',
-    'ing-03-framboesa', 'ing-03-chocolate', 'ing-04-noz', 'ing-04-cacau',
-    'ing-05-folha', 'ing-05-laranja', 'ing-06-rapadura', 'ing-06-canela',
-  ],
+  ingredientes: ['ing-01-chocolate-amargo', 'ing-01-po-de-cafe', 'ing-02-cereja-ramo', 'ing-02-flor-cafe', 'ing-03-avela', 'ing-03-caramelo', 'ing-04-abacaxi', 'ing-04-cana', 'ing-04-doce-de-leite', 'ing-05-framboesa', 'ing-05-mirtilo', 'ing-05-tamara', 'ing-06-pera', 'ing-06-chocolate-branco', 'ing-06-castanha', 'ing-07-calda', 'ing-07-noz', 'ing-07-trufa', 'ing-08-cereja-amarela', 'ing-08-flor-cafe', 'ing-08-folhas-cafe'],
   produtos: [
     'prod-moedor', 'prod-moka', 'prod-v60', 'prod-prensa', 'prod-chaleira',
     'prod-balanca', 'prod-filtros', 'prod-xicara', 'prod-kit',

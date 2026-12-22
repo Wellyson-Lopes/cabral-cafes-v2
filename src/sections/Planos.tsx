@@ -85,7 +85,7 @@ export function Planos() {
         <div className={`planos__monte ${temVideoPacote ? 'tem-video' : ''}`}>
         {temVideoPacote && (
           <div className="planos__video moldura" data-revelar>
-            <VideoLoop nome="video-pacote" rotulo="Grãos de café, mel, pêssego e flores saltando de um pacote aberto" reserva={null} />
+            <VideoLoop nome="video-pacote" rotulo="Grãos de café e chocolate saltando do pacote do café Tradicional da Cabral" reserva={null} />
           </div>
         )}
         <div className="montar" data-revelar>
@@ -98,7 +98,7 @@ export function Planos() {
                   <option value={-1}>{CURADORIA}</option>
                   {CAFES.map((c, i) => (
                     <option key={c.num} value={i}>
-                      {c.nome} — torra {c.torra}
+                      {c.nome} — Linha {c.linha}
                     </option>
                   ))}
                 </select>

@@ -61,10 +61,10 @@ export function SeloArte({ tamanho = 64, className = '' }: { tamanho?: number; c
       <circle cx="60" cy="60" r="58" fill={CREME} />
       <circle cx="60" cy="60" r="53" fill="none" stroke={CARAMELO} strokeWidth="1.2" />
       <circle cx="60" cy="60" r="50" fill="none" stroke={MARROM} strokeWidth=".6" strokeDasharray="1 2.4" />
-      <text x="60" y="66" textAnchor="middle" fontFamily="Fraunces, Georgia, serif" fontWeight="800" fontStyle="italic" fontSize="50" fill={MARROM}>C</text>
-      <text x="60" y="86" textAnchor="middle" fontFamily="Fraunces, Georgia, serif" fontWeight="700" fontSize="12.5" letterSpacing="2.4" fill={MARROM}>CABRAL</text>
-      <text x="60" y="96.5" textAnchor="middle" fontFamily="'Instrument Sans', Arial, sans-serif" fontWeight="600" fontSize="6" letterSpacing="3" fill={CARAMELO}>CAFÉS</text>
-      <text fontFamily="'Instrument Sans', Arial, sans-serif" fontSize="5.4" letterSpacing="2.2" fill={CARAMELO} fontWeight="600">
+      <text x="60" y="66" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontWeight="800" fontStyle="italic" fontSize="50" fill={MARROM}>C</text>
+      <text x="60" y="86" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontWeight="700" fontSize="12.5" letterSpacing="2.4" fill={MARROM}>CABRAL</text>
+      <text x="60" y="96.5" textAnchor="middle" fontFamily="'Jost', Arial, sans-serif" fontWeight="600" fontSize="6" letterSpacing="3" fill={CARAMELO}>CAFÉS</text>
+      <text fontFamily="'Jost', Arial, sans-serif" fontSize="5.4" letterSpacing="2.2" fill={CARAMELO} fontWeight="600">
         <textPath href={`#arco-${id}`} startOffset="50%" textAnchor="middle">PARA OS APRECIADORES</textPath>
       </text>
     </svg>
@@ -145,8 +145,8 @@ export function PacoteArte({ cor, explosao = false, torra = 'media', semente: se
         <g transform="translate(150 222)">
           <circle r="40" fill="none" stroke={MARROM} strokeWidth="1.2" />
           <circle r="36" fill="none" stroke={MARROM} strokeWidth=".5" strokeDasharray="1 2" />
-          <text y="9" textAnchor="middle" fontFamily="Fraunces, Georgia, serif" fontWeight="800" fontStyle="italic" fontSize="34" fill={MARROM}>C</text>
-          <text y="25" textAnchor="middle" fontFamily="Fraunces, Georgia, serif" fontWeight="700" fontSize="9" letterSpacing="1.8" fill={MARROM}>CABRAL</text>
+          <text y="9" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontWeight="800" fontStyle="italic" fontSize="34" fill={MARROM}>C</text>
+          <text y="25" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontWeight="700" fontSize="9" letterSpacing="1.8" fill={MARROM}>CABRAL</text>
         </g>
         {/* brilho lateral */}
         <path d="M200 160 C 205 240, 210 320, 212 380" stroke="#fff" strokeOpacity=".35" strokeWidth="5" fill="none" strokeLinecap="round" />
@@ -341,7 +341,7 @@ export function ProdutoArte({ tipo }: { tipo: string }) {
           <g transform="translate(78 36)">
             <path d="M6 26 L 50 26 C 51 60, 53 92, 53 108 L 3 108 C 3 92, 5 60, 6 26Z" fill={CREME} stroke={v} />
             <rect x="4" y="80" width="48" height="18" fill={CARAMELO} />
-            <text x="28" y="66" textAnchor="middle" fontFamily="Fraunces, serif" fontStyle="italic" fontWeight="800" fontSize="20" fill={MARROM}>C</text>
+            <text x="28" y="66" textAnchor="middle" fontFamily="Playfair Display, serif" fontStyle="italic" fontWeight="800" fontSize="20" fill={MARROM}>C</text>
           </g>
           <g transform="translate(96 60) scale(.5)">
             <path d="M56 58 L 144 58 L 112 112 L 88 112 Z" fill="#FBF8F2" stroke={v} strokeWidth="3" />

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { CAFES, torraParaGrao } from '../data/cafes'
+import { CAFES } from '../data/cafes'
 import { Asset } from '../components/Asset'
 import { PacoteArte } from '../components/Arte'
 import { useApp } from '../lib/contexto'
@@ -13,7 +13,7 @@ export function GradeCafes() {
         <header className="secao__cabeca" data-revelar>
           <p className="sobretitulo">A seleção</p>
           <h2 id="grade-titulo" className="titulo">
-            Seis cafés, <em>seis Brasis.</em>
+            Oito cafés, <em>duas linhas.</em>
           </h2>
         </header>
         <ul className="grade__lista">
@@ -21,11 +21,11 @@ export function GradeCafes() {
             <li key={c.num} className="cartao-cafe" data-revelar style={{ '--cor': c.cor } as CSSProperties}>
               <button type="button" className="cartao-cafe__imagem" onClick={() => vitrineIr.current?.(i)} aria-label={`Ver ${c.nome} na vitrine`}>
                 <span className="cartao-cafe__disco" aria-hidden="true" />
-                <Asset nome={`${c.num}-pacote`} alt="" sizes="(max-width: 899px) 46vw, 30vw" fallback={<PacoteArte cor={c.cor} torra={torraParaGrao(c.torra)} />} />
+                <Asset nome={`${c.num}-pacote`} alt="" sizes="(max-width: 899px) 46vw, 30vw" fallback={<PacoteArte cor={c.cor} torra={c.grao} />} />
               </button>
               <div className="cartao-cafe__texto">
                 <p className="cartao-cafe__meta">
-                  {c.num} · {c.origem} · torra {c.torra}
+                  Linha {c.linha} · {c.selo}
                 </p>
                 <h3 className="cartao-cafe__nome">{c.nome}</h3>
                 <p className="cartao-cafe__notas">{c.notas.join(' · ')}</p>

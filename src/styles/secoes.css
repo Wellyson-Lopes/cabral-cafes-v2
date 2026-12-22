@@ -1287,3 +1287,7 @@ body:has(.menu) .cabecalho__cta {
     min-height: 0;
   }
 }
+
+/* o pacote fica embaixo no quadro do vídeo: cortar sempre por cima */
+.planos__video .video-loop__poster,
+.planos__video .video-loop__video { object-position: 50% 100%; }

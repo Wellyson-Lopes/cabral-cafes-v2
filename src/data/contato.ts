@@ -2,11 +2,11 @@
  * CONTATO — o único lugar para colocar o número do WhatsApp da Cabral.
  *
  * Formato: só números, com 55 (Brasil) + DDD + número. Ex.: '5583999999999'.
- * ATENÇÃO: ainda NÃO temos o número real. Enquanto ficar vazio, os botões
- * de compra mostram um aviso e levam ao Instagram (não abrem WhatsApp de ninguém).
+ * Número usado hoje: Francisco (83 98804-9335). Se ficar vazio, os botões
+ * de compra mostram um aviso e levam ao Instagram.
  * O link de grupo que está no Instagram NÃO serve aqui (ele não recebe mensagem pronta).
  */
-export const WHATSAPP_NUMERO = ''
+export const WHATSAPP_NUMERO = '5583988049335'
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/cabralcafes/'
 export const INSTAGRAM_USUARIO = '@cabralcafes'
@@ -14,7 +14,7 @@ export const INSTAGRAM_USUARIO = '@cabralcafes'
 export const MARCA = {
   nome: 'Cabral Cafés',
   assinatura: 'Para os Apreciadores',
-  bordao: 'Bom momento, pede um Bom Café.',
+  bordao: 'Um bom momento, um bom café.',
   cidade: 'João Pessoa/PB',
 }
 

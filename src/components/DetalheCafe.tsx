@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
-import { CAFES, torraParaGrao } from '../data/cafes'
+import { CAFES, PREPARO } from '../data/cafes'
 import { useApp } from '../lib/contexto'
 import { Asset } from './Asset'
 import { PacoteArte } from './Arte'
@@ -41,7 +41,7 @@ export function DetalheCafe() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
         <div className="ficha__imagem">
-          <Asset nome={`${c.num}-pacote`} alt={`Pacote do café ${c.nome}`} sizes="(max-width: 899px) 80vw, 30vw" fallback={<PacoteArte cor={c.cor} torra={torraParaGrao(c.torra)} />} />
+          <Asset nome={`${c.num}-pacote`} alt={`Pacote do café ${c.nome}`} sizes="(max-width: 899px) 80vw, 30vw" fallback={<PacoteArte cor={c.cor} torra={c.grao} />} />
         </div>
         <div className="ficha__texto">
           <p className="ficha__num">{c.num} / {String(CAFES.length).padStart(2, '0')}</p>
@@ -50,9 +50,10 @@ export function DetalheCafe() {
           <p>{c.descricao}</p>
           <dl className="ficha__lista">
             <div><dt>Origem</dt><dd>{c.origem}</dd></div>
-            <div><dt>Torra</dt><dd>{c.torra}</dd></div>
+            {c.torra && <div><dt>Torra</dt><dd>{c.torra}</dd></div>}
+            <div><dt>Linha</dt><dd>{c.linha} · {c.selo}</dd></div>
             <div><dt>Notas</dt><dd>{c.notas.join(', ')}</dd></div>
-            <div><dt>Bom para</dt><dd>{c.preparo}</dd></div>
+            <div><dt>Preparo</dt><dd>{PREPARO}</dd></div>
           </dl>
           <div className="ficha__acoes">
             <button

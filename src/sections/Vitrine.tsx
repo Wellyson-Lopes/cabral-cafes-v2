@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { CAFES, torraParaGrao, type Cafe } from '../data/cafes'
+import { CAFES, type Cafe } from '../data/cafes'
 import { IMAGENS_RECORTADAS, resolverImagem } from '../data/assets'
 import { Asset } from '../components/Asset'
 import { GraoArte, IngredienteArte, PacoteArte } from '../components/Arte'
@@ -31,10 +31,11 @@ const SLOTS: Slot[] = [
 ]
 
 function nomeFlutuante(c: Cafe, tipo: Slot['tipo']) {
-  const torra = torraParaGrao(c.torra)
   if (tipo === 'ingA') return c.ingredientes[0]
   if (tipo === 'ingB') return c.ingredientes[1]
-  return `grao-${torra}-${tipo.slice(-1)}`
+  // o terceiro ingrediente, quando existe, ocupa o lugar de um dos grãos
+  if (tipo === 'grao3' && c.ingredientes[2]) return c.ingredientes[2]
+  return `grao-${c.grao}-${tipo.slice(-1)}`
 }
 
 /** Grão: se a variação 2 ou 3 não existir, reaproveita a 1 */
@@ -381,7 +382,7 @@ export function Vitrine() {
                 <span className="palavra" style={{ color: corPalavra(c) }}>
                   {c.palavra.split('').map((l, k) => (
                     <span key={k} className="letra-mascara">
-                      <span className="letra">{l}</span>
+                      <span className="letra">{l === ' ' ? '\u00a0' : l}</span>
                     </span>
                   ))}
                 </span>
@@ -409,7 +410,7 @@ export function Vitrine() {
                                 carregar={carregadas.has(i)}
                                 suavizar={suave}
                                 sizes="(max-width: 899px) 20vw, 12vw"
-                                fallback={ehGrao ? <GraoArte torra={torraParaGrao(c.torra)} /> : resolverImagem(`${c.num}-cena`) ? null : <IngredienteArte nome={nome} />}
+                                fallback={ehGrao ? <GraoArte torra={c.grao} /> : resolverImagem(`${c.num}-cena`) ? null : <IngredienteArte nome={nome} />}
                               />
                             </div>
                           </div>
@@ -427,7 +428,7 @@ export function Vitrine() {
                     prioridade={i === 0}
                     suavizar={suave}
                     sizes="(max-width: 899px) 80vw, 45vw"
-                    fallback={<PacoteArte cor={c.cor} explosao torra={torraParaGrao(c.torra)} semente={i * 31 + 7} />}
+                    fallback={<PacoteArte cor={c.cor} explosao torra={c.grao} semente={i * 31 + 7} />}
                   />
                 </div></div>
               </div>
@@ -451,10 +452,10 @@ export function Vitrine() {
             style={{ '--tinta-info': tintaDe(c), '--cor-info': c.cor } as CSSProperties}
           >
             <p className="info__item info__categoria">
-              Café especial <span aria-hidden="true">·</span> torra {c.torra}
+              Linha {c.linha} <span aria-hidden="true">·</span> {c.torra ? `torra ${c.torra}` : '250 g'}
             </p>
             <h2 className="info__item info__nome">{c.nome}</h2>
-            <p className="info__item info__origem">{c.origem}</p>
+            <p className="info__item info__origem">{c.origem} · {c.selo}</p>
             <p className="info__item info__destaque">{c.destaque}</p>
             <p className="info__item info__desc">{c.descricao}</p>
             <ul className="info__item info__chips" aria-label="Notas de sabor">

@@ -1,14 +1,14 @@
 /* Tokens de design — Cabral Cafés */
 :root {
   /* marca */
-  --creme: #efe4d0;
+  --creme: #f3eadb;
   --creme-produto: #e6d8bf;
-  --creme-claro: #f7f0e3;
-  --marrom: #3a2418;
+  --creme-claro: #faf6ef;
+  --marrom: #3b2416;
   --espresso: #1d120b;
   --espresso-2: #2a1a11;
-  --caramelo: #8a5a35;
-  --caramelo-claro: #c08a5b;
+  --caramelo: #8a5114;
+  --caramelo-claro: #d9a15f;
   --papel: #fff8ee;
 
   /* cena atual da vitrine (trocadas por animação) */
@@ -22,8 +22,8 @@
   --texto-claro-suave: #d8c8b0;
 
   /* tipografia */
-  --fonte-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --fonte-texto: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --fonte-texto: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fs-pequeno: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
   --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --fs-medio: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
