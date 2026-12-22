@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cabral Cafés · Um bom momento, um bom café</title>
-<meta name="claude:search" content="Site de vitrine da Cabral Cafés com oito cafés em pacote, divididos em Linha Raiz e Linha Premium. A pessoa rola a página, escolhe o café pelo gosto e abre um pedido no WhatsApp. Visual em tons de café e creme, com animação de grãos saindo do pacote.">
+<meta name="claude:search" content="Site de vitrine da Cabral Cafés com oito cafés em pacote, divididos em Linha Raiz e Linha Premium. A pessoa rola a página, escolhe o café pelo gosto e abre um pedido no WhatsApp. Visual em tons de café e creme, com carrossel lateral de cafés, grãos e frutas flutuando.">
 <meta name="description" content="Café 100% arábica com origem à mostra. Linha Raiz e Linha Premium da Cabral Cafés, em pacotes de 250 g.">
-<meta name="theme-color" content="#3f2a1c">
+<meta name="theme-color" content="#5d2e1a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -37,15 +37,34 @@ a{color:inherit}
 .vazio{border-color:currentColor}
 .topo .btn{background:var(--raiz);color:var(--creme);min-height:44px;padding:0 18px;border-color:rgb(250 246 239/.25)}
 
-/* abertura */
-.pista{height:320vh;background:#3f2a1c;color:var(--creme)}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#3f2a1c 0 30%,#4f3625 62%,#8a6248 100%)}
-canvas{position:absolute;right:8vw;top:0;height:100%;aspect-ratio:9/16;-webkit-mask:linear-gradient(90deg,transparent,#000 18% 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
-.fala{position:absolute;left:clamp(16px,6vw,104px);top:50%;translate:0 -50%;width:min(52vw,640px)}
-.fala h1,.fala h2{font-size:clamp(44px,7vw,112px)}
-.fala p{margin:20px 0 28px;font-size:clamp(17px,1.4vw,21px);max-width:34ch;color:#eadfcd}
-.fala.dois{opacity:0;visibility:hidden}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
+/* carrossel */
+.vitrine{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"info palco";background-color:var(--bg);color:var(--tx);transition:background-color .6s var(--sai),color .3s;overflow:hidden;isolation:isolate}
+.vitrine::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 70% 42%,rgb(255 255 255/.16),transparent 70%)}
+.palco{grid-area:palco;position:relative;height:100vh;height:100svh;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.fantasma{position:absolute;left:0;right:0;top:34%;text-align:center;font:700 clamp(64px,11vw,170px)/1 'Playfair Display',serif;white-space:nowrap;opacity:.12;pointer-events:none}
+.cena,.voam{position:absolute;inset:0;pointer-events:none}
+.pacote{position:absolute;left:50%;top:13%;height:80%;width:84%;translate:-50% 0;object-fit:contain;filter:drop-shadow(0 30px 28px rgb(0 0 0/.35))}
+.item{position:absolute;width:var(--w);translate:-50% -50%;left:var(--x);top:var(--y)}
+.item img{width:100%;height:auto;filter:drop-shadow(0 12px 12px rgb(0 0 0/.3));animation:flutua var(--d) ease-in-out infinite alternate;animation-delay:var(--a)}
+@keyframes flutua{from{transform:translate3d(0,-10px,0) rotate(-6deg)}to{transform:translate3d(0,12px,0) rotate(8deg)}}
+.painel{grid-area:info;align-self:center;padding:96px 16px 40px clamp(16px,6vw,96px);max-width:640px;width:100%;justify-self:end}
+.controle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.conta{font:500 44px/1 'Playfair Display',serif;font-variant-numeric:lining-nums tabular-nums}
+.conta small{font:600 15px Jost,sans-serif;margin-left:8px}
+.setas{display:flex;gap:10px}
+.seta{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.seta:active{transform:scale(.94)}
+.seta svg{width:22px;height:22px}
+.painel h1{font-size:clamp(40px,5vw,80px);min-height:2.2em;display:flex;align-items:flex-end}
+.selo{font-weight:600;margin-top:10px;font-variant-numeric:tabular-nums}
+.desc{font-size:clamp(17px,1.5vw,21px);margin:14px 0 22px;max-width:36ch;min-height:3.2em}
+.pontos{display:flex;flex-wrap:wrap;margin-top:22px}
+.ponto{width:34px;height:34px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.ponto::after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.ponto[aria-current=true]::after{background:currentColor;scale:1.35}
+.painel .btn{background:var(--tx);color:var(--bg)}
+details{margin-top:8px;max-width:520px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
 /* escolha */
 .escolha{padding:clamp(72px,12vh,140px) clamp(16px,6vw,104px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -68,20 +87,9 @@ canvas{position:absolute;right:8vw;top:0;height:100%;aspect-ratio:9/16;-webkit-m
 .raiz{background:#eee3cf;color:var(--medio)} .raiz h2{color:var(--raiz)}
 .premium{background:#1d100a;color:var(--areia)} .premium h2{color:var(--creme)}
 
-/* cafés */
-.cafe{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;background:var(--bg);color:var(--tx);overflow:hidden}
-.cafe .foto{justify-self:center;align-self:end;height:100vh;height:100svh;max-width:100%;object-fit:contain;object-position:bottom;aspect-ratio:3/4;-webkit-mask:linear-gradient(90deg,transparent,#000 7% 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7% 93%,transparent)}
-.info{padding:88px clamp(16px,6vw,96px) 48px 16px;max-width:680px;width:100%}
-.cafe:nth-of-type(even) .foto{order:2}
-.cafe:nth-of-type(even) .info{padding:88px 16px 48px clamp(16px,6vw,96px);justify-self:end}
-.info h3{font-size:clamp(42px,5.6vw,88px)}
-.selo{font-weight:600;margin-top:10px;font-variant-numeric:tabular-nums}
-.info>p.desc{font-size:clamp(18px,1.6vw,22px);margin:18px 0 22px;max-width:36ch}
-dl{display:grid;grid-template-columns:max-content 1fr;column-gap:24px;margin-bottom:28px;max-width:520px}
+dl{display:grid;grid-template-columns:max-content 1fr;column-gap:24px}
 dt,dd{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--tx) 30%,transparent)}
 dt{font-weight:600}
-.cafe .btn{background:var(--tx);color:var(--bg)}
-@media (min-width:901px) and (min-height:700px){.cafe{position:sticky;top:0}}
 
 /* preparo e rodapé */
 .preparo{position:relative;background:var(--creme);padding:clamp(72px,12vh,140px) clamp(16px,6vw,104px)}
@@ -97,26 +105,25 @@ footer .logo{width:150px;margin:56px auto 0}
 
 @media (max-width:900px){
   body{font-size:16px}
-  canvas{right:auto;left:50%;translate:-50% 0;top:auto;bottom:0;height:64%;--m:linear-gradient(90deg,transparent,#000 18% 82%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
-  .fala{top:calc(84px + env(safe-area-inset-top));translate:none;width:auto;right:16px}
-  .fala h1,.fala h2{font-size:clamp(38px,11vw,64px)}
-  .fala p{margin:12px 0 16px;max-width:40ch}
-  .fala .vazio{display:none}
+  .vitrine{grid-template-columns:minmax(0,1fr);grid-template-areas:"palco" "info";align-content:start}
+  .vitrine::before{background:radial-gradient(70% 34% at 50% 26%,rgb(255 255 255/.18),transparent 70%)}
+  .palco{height:56vh;height:56svh;min-height:380px}
+  .pacote{top:17%;height:80%;width:78%}
+  .fantasma{top:42%;font-size:19vw}
+  .item{width:calc(var(--w) * 1.35)}
+  .painel{padding:14px 20px 40px;justify-self:center}
+  .conta{font-size:36px}
+  .painel h1{font-size:clamp(34px,10vw,56px);min-height:0}
   .escolha{grid-template-columns:1fr}
-  .cafe{grid-template-columns:1fr;align-content:start;min-height:0}
-  .cafe .foto,.cafe:nth-of-type(even) .foto{order:0;height:auto;width:100%;max-width:520px;-webkit-mask:none;mask:none;padding-top:24px}
-  .info,.cafe:nth-of-type(even) .info{padding:24px 20px 56px;justify-self:center}
 }
-@media (max-width:900px) and (max-height:700px){canvas{height:56%}.fala p{display:none}.fala .acoes{margin-top:16px}}
-@media (prefers-reduced-motion:reduce){
-  .pista{height:auto}.palco{position:relative}.fala.dois{display:none}
-  .cafe{position:relative}
-  .btn,.chip{transition:none}
-}
+@media (prefers-reduced-motion:reduce){.item img{animation:none}.vitrine,.btn,.chip{transition:none}}
+img{height:auto}
+.pacote{height:80%}
+@media (max-width:900px){.pacote{height:80%}}
 </style>
 </head>
 <body>
-<a class="pular" href="#cafes">Pular para os cafés</a>
+<a class="pular" href="#escolha">Pular o carrossel</a>
 
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Cabral Cafés, voltar ao início"><img src="img/c.webp" alt="" width="34" height="22"></a>
@@ -124,19 +131,25 @@ footer .logo{width:150px;margin:56px auto 0}
 </header>
 
 <main>
-<section class="pista" id="inicio">
-  <div class="palco">
-    <canvas width="720" height="1280" role="img" aria-label="Grãos, folhas e chocolate saindo do pacote do café Tradicional da Cabral"></canvas>
-    <div class="fala um">
-      <h1>Um bom momento, um bom café.</h1>
-      <p>Café 100% arábica da <span translate="no">Cabral Cafés</span>, com a origem escrita para você saber o que está bebendo.</p>
-      <div class="acoes"><a class="btn cheio" href="#cafes">Ver os cafés</a><a class="btn vazio" href="#escolha">Qual é o meu?</a></div>
+<section class="vitrine" id="inicio" aria-roledescription="carrossel" aria-label="Os cafés da Cabral" style="--bg:#5d2e1a;--tx:#faf6ef">
+  <div class="palco"><div class="fantasma" aria-hidden="true"></div></div>
+  <div class="painel">
+    <div class="controle">
+      <p class="conta"></p>
+      <div class="setas">
+        <button type="button" class="seta" data-passo="-1" aria-label="Café anterior"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="seta" data-passo="1" aria-label="Próximo café"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <div class="fala dois">
-      <h2>Do campo para a sua xícara.</h2>
-      <p>Linha Raiz de Ibiraci, na Alta Mogiana. Linha Premium de Cabo Verde, no Sul de Minas.</p>
-      <div class="acoes"><a class="btn cheio" href="#cafes">Ver os cafés</a></div>
+    <div aria-live="polite">
+      <p class="linha-nome"></p>
+      <h1></h1>
+      <p class="selo"></p>
+      <p class="desc"></p>
     </div>
+    <a class="btn pedir" target="_blank" rel="noopener"></a>
+    <details><summary>Ver a ficha do café</summary><dl></dl></details>
+    <div class="pontos" role="group" aria-label="Escolher café"></div>
   </div>
 </section>
 
@@ -151,7 +164,8 @@ footer .logo{width:150px;margin:56px auto 0}
   </div>
 </section>
 
-<div id="cafes"></div>
+<div class="linha raiz"><h2>Linha Raiz</h2><p>Três cafés em pacote kraft, para começar a jornada. De Ibiraci-MG, na Alta Mogiana.</p><img src="img/linha-raiz.webp" alt="Pacotes Tradicional, Gourmet e Especial" width="1344" height="756" loading="lazy"></div>
+<div class="linha premium"><h2>Linha Premium</h2><p>Cinco cafés para apreciar sem pressa. De Cabo Verde-MG, região vulcânica do Sul de Minas, produtor Ivan Carlos de Santana.</p><img src="img/linha-premium.webp" alt="Os cinco pacotes da Linha Premium" width="1344" height="756" loading="lazy"></div>
 </main>
 
 <section class="preparo">
@@ -172,35 +186,22 @@ footer .logo{width:150px;margin:56px auto 0}
   <p>Imagens ilustrativas.</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 const ZAP = "5583988049335";
 const RAIZ = "Ibiraci-MG, Alta Mogiana", SUL = "Cabo Verde-MG, Sul de Minas, 1.150 m";
 const CAFES = [
- {id:"tradicional",nome:"Tradicional",bg:"#5d2e1a",tx:"#faf6ef",selo:"100% arábica · 250 g",gosto:"Forte, do dia a dia",por:"Torra mais escura, intenso e encorpado.",desc:"Intenso e encorpado. Para quem gosta do café forte e clássico do dia a dia.",f:[["Variedade","Catuaí Vermelho"],["Origem",RAIZ],["Torra","Mais escura"],["Intensidade","Intensa"]]},
- {id:"gourmet",nome:"Gourmet",bg:"#a82314",tx:"#faf6ef",selo:"100% arábica · 250 g",gosto:"Menos amargo",por:"Torra média, equilibrado e aromático.",desc:"Equilibrado e aromático, com menos amargor que o Tradicional.",f:[["Variedade","Catuaí Vermelho"],["Origem",RAIZ],["Torra","Média"],["Perfil","Equilibrado e aromático"]]},
- {id:"especial",nome:"Especial",bg:"#b7781a",tx:"#160b04",selo:"84 pontos SCA · 250 g",gosto:"Avelã e caramelo",por:"Doce e complexo, com 84 pontos SCA.",desc:"Doce e complexo, com notas de avelã e caramelo.",f:[["Variedade","Catuaí Vermelho"],["Origem",RAIZ],["Torra","Média"],["Notas","Avelã e caramelo"]]},
- {id:"mundo-novo",nome:"Mundo Novo",bg:"#d08938",tx:"#1f1208",selo:"85 pontos SCA · 250 g",gosto:"Cremoso, doce de leite",por:"Acidez delicada, lembra doce de leite e chocolate.",desc:"Cremoso e de acidez delicada, lembra doce de leite e chocolate.",f:[["Notas","Abacaxi em calda, doce de leite, avelã, chocolate"],["Corpo","Cremoso"],["Final","Melaço e cana"],["Processo","Natural"],["Origem",SUL]]},
- {id:"bourbon-vermelho",nome:"Bourbon Vermelho",bg:"#751f18",tx:"#faf6ef",selo:"86 pontos SCA · 250 g",gosto:"Frutas vermelhas",por:"Encorpado e frutado, com melaço.",desc:"Encorpado e frutado, com frutas vermelhas e melaço.",f:[["Notas","Frutas vermelhas, tâmara, mirtilo, cana, melaço"],["Corpo","Encorpado"],["Final","Frutado"],["Processo","Natural"],["Origem",SUL]]},
- {id:"bourbon-amarelo",nome:"Bourbon Amarelo",bg:"#d9a72e",tx:"#1f1208",selo:"86,5 pontos SCA · 250 g",gosto:"Cítrico, pera",por:"Encorpado, com chocolate branco e castanha.",desc:"Encorpado e cítrico, com pera, castanha e chocolate branco.",f:[["Notas","Avelã, castanha, chocolate branco, pera, frutas maduras"],["Acidez","Cítrica"],["Final","Amêndoa e pera"],["Processo","Natural"],["Origem",SUL]]},
- {id:"arara",nome:"Arara",bg:"#c7571f",tx:"#0d0602",selo:"86,5 pontos SCA · 250 g",gosto:"Abacaxi e trufa",por:"Cremoso e cítrico, com um toque trufado.",desc:"Cremoso e cítrico, com calda de abacaxi e um toque trufado.",f:[["Notas","Calda de abacaxi, avelã, nozes, trufado, frutas maduras"],["Corpo","Cremoso"],["Final","Frutas amarelas e chocolate"],["Processo","Natural"],["Origem",SUL]]},
- {id:"fermentado-reserva",nome:"Fermentado Reserva",bg:"#481621",tx:"#faf6ef",selo:"88 pontos SCA · 250 g",gosto:"Edição limitada",por:"A maior pontuação da casa.",desc:"Reserva em edição limitada, o de maior pontuação da casa.",f:[["Variedade","Catuaí Amarelo"],["Edição","Limitada"],["Origem",SUL]]}
+ {id:"tradicional",ing:["01-chocolate-amargo", "01-po-de-cafe"],nome:"Tradicional",bg:"#5d2e1a",tx:"#faf6ef",selo:"100% arábica · 250 g",gosto:"Forte, do dia a dia",por:"Torra mais escura, intenso e encorpado.",desc:"Intenso e encorpado. Para quem gosta do café forte e clássico do dia a dia.",f:[["Variedade","Catuaí Vermelho"],["Origem",RAIZ],["Torra","Mais escura"],["Intensidade","Intensa"]]},
+ {id:"gourmet",ing:["02-cereja-ramo", "02-flor-cafe"],nome:"Gourmet",bg:"#a82314",tx:"#faf6ef",selo:"100% arábica · 250 g",gosto:"Menos amargo",por:"Torra média, equilibrado e aromático.",desc:"Equilibrado e aromático, com menos amargor que o Tradicional.",f:[["Variedade","Catuaí Vermelho"],["Origem",RAIZ],["Torra","Média"],["Perfil","Equilibrado e aromático"]]},
+ {id:"especial",ing:["03-avela", "03-caramelo"],nome:"Especial",bg:"#b7781a",tx:"#160b04",selo:"84 pontos SCA · 250 g",gosto:"Avelã e caramelo",por:"Doce e complexo, com 84 pontos SCA.",desc:"Doce e complexo, com notas de avelã e caramelo.",f:[["Variedade","Catuaí Vermelho"],["Origem",RAIZ],["Torra","Média"],["Notas","Avelã e caramelo"]]},
+ {id:"mundo-novo",ing:["04-abacaxi", "04-cana", "04-doce-de-leite"],nome:"Mundo Novo",bg:"#d08938",tx:"#1f1208",selo:"85 pontos SCA · 250 g",gosto:"Cremoso, doce de leite",por:"Acidez delicada, lembra doce de leite e chocolate.",desc:"Cremoso e de acidez delicada, lembra doce de leite e chocolate.",f:[["Notas","Abacaxi em calda, doce de leite, avelã, chocolate"],["Corpo","Cremoso"],["Final","Melaço e cana"],["Processo","Natural"],["Origem",SUL]]},
+ {id:"bourbon-vermelho",ing:["05-framboesa", "05-mirtilo", "05-tamara"],nome:"Bourbon Vermelho",bg:"#751f18",tx:"#faf6ef",selo:"86 pontos SCA · 250 g",gosto:"Frutas vermelhas",por:"Encorpado e frutado, com melaço.",desc:"Encorpado e frutado, com frutas vermelhas e melaço.",f:[["Notas","Frutas vermelhas, tâmara, mirtilo, cana, melaço"],["Corpo","Encorpado"],["Final","Frutado"],["Processo","Natural"],["Origem",SUL]]},
+ {id:"bourbon-amarelo",ing:["06-pera", "06-chocolate-branco", "06-castanha"],nome:"Bourbon Amarelo",bg:"#d9a72e",tx:"#1f1208",selo:"86,5 pontos SCA · 250 g",gosto:"Cítrico, pera",por:"Encorpado, com chocolate branco e castanha.",desc:"Encorpado e cítrico, com pera, castanha e chocolate branco.",f:[["Notas","Avelã, castanha, chocolate branco, pera, frutas maduras"],["Acidez","Cítrica"],["Final","Amêndoa e pera"],["Processo","Natural"],["Origem",SUL]]},
+ {id:"arara",ing:["07-calda", "07-noz", "07-trufa"],nome:"Arara",bg:"#c7571f",tx:"#0d0602",selo:"86,5 pontos SCA · 250 g",gosto:"Abacaxi e trufa",por:"Cremoso e cítrico, com um toque trufado.",desc:"Cremoso e cítrico, com calda de abacaxi e um toque trufado.",f:[["Notas","Calda de abacaxi, avelã, nozes, trufado, frutas maduras"],["Corpo","Cremoso"],["Final","Frutas amarelas e chocolate"],["Processo","Natural"],["Origem",SUL]]},
+ {id:"fermentado-reserva",ing:["08-cereja-amarela", "08-flor-cafe", "08-folhas-cafe"],nome:"Fermentado Reserva",bg:"#481621",tx:"#faf6ef",selo:"88 pontos SCA · 250 g",gosto:"Edição limitada",por:"A maior pontuação da casa.",desc:"Reserva em edição limitada, o de maior pontuação da casa.",f:[["Variedade","Catuaí Amarelo"],["Edição","Limitada"],["Origem",SUL]]}
 ];
 const $ = s => document.querySelector(s);
 const zap = m => `https://wa.me/${ZAP}?text=${encodeURIComponent(m)}`;
 const pedido = c => zap(`Olá! Quero saber sobre o café ${c.nome} da Cabral Cafés.`);
-
-const linha = (cls,titulo,texto,img,alt) => `<div class="linha ${cls}"><h2>${titulo}</h2><p>${texto}</p><img src="img/${img}.webp" alt="${alt}" width="1344" height="756" loading="lazy"></div>`;
-const cafe = c => `<article class="cafe" id="${c.id}" style="--bg:${c.bg};--tx:${c.tx}">
-<img class="foto" src="img/${c.id}.webp" alt="Pacote do café ${c.nome} com grãos e ingredientes saindo dele" width="864" height="1152" loading="lazy">
-<div class="info"><h3>${c.nome}</h3><p class="selo">${c.selo}</p><p class="desc">${c.desc}</p>
-<dl>${c.f.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-<a class="btn" href="${pedido(c)}" target="_blank" rel="noopener">Pedir o ${c.nome}</a></div></article>`;
-// cada linha num bloco próprio, para os cafés empilharem sem cobrir o resto
-$("#cafes").innerHTML =
- `<div>${linha("raiz","Linha Raiz","Três cafés em pacote kraft, para começar a jornada. De Ibiraci-MG, na Alta Mogiana.","linha-raiz","Pacotes Tradicional, Gourmet e Especial")}${CAFES.slice(0,3).map(cafe).join("")}</div>
-  <div>${linha("premium","Linha Premium","Cinco cafés para apreciar sem pressa. De Cabo Verde-MG, região vulcânica do Sul de Minas, produtor Ivan Carlos de Santana.","linha-premium","Os cinco pacotes da Linha Premium")}${CAFES.slice(3).map(cafe).join("")}</div>`;
 
 $(".fichas").innerHTML = CAFES.map((c,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}">${c.gosto}</button>`).join("");
 function escolhe(i){
@@ -212,31 +213,64 @@ $(".fichas").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(
 escolhe(0);
 document.querySelectorAll("[data-zap]").forEach(a=>a.href=zap(a.dataset.zap));
 
-/* quadros da abertura */
-const TOTAL = 100, cv = $("canvas"), ctx = cv.getContext("2d"), estado = {f:0};
-const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const quadros = [];
-const carrega = i => { const im = new Image(); im.onload = desenha; im.src = `q/${String(i+1).padStart(3,"0")}.webp`; quadros[i] = im };
-function perto(i){ for(let d=0; d<TOTAL; d++){ for(const k of [i-d,i+d]) if(quadros[k]?.complete && quadros[k].naturalWidth) return quadros[k] } }
-function desenha(){
-  const a = Math.floor(estado.f), t = estado.f - a, um = perto(a);
-  if(!um) return;
-  ctx.globalAlpha = 1; ctx.drawImage(um,0,0);
-  if(t>.01 && a<TOTAL-1){ ctx.globalAlpha = t; ctx.drawImage(perto(a+1),0,0) }
-}
-if(parado){ estado.f = 72; carrega(72) } else for(let i=0;i<TOTAL;i++) carrega(i);
+/* carrossel */
+const vit = $(".vitrine"), palco = $(".palco"), N = CAFES.length;
+const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+// posições em % do palco: [x, y, largura em px]
+const LUGARES = [[15,24,96],[86,20,84],[10,62,78],[90,58,104],[22,88,62],[80,88,70],[30,9,50]];
+let atual = -1, cenaViva;
 
-if(window.gsap && window.ScrollTrigger && !parado){
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.from(".fala.um > *",{y:40,autoAlpha:0,duration:1.1,ease:"expo.out",stagger:.12});
-  gsap.timeline({scrollTrigger:{trigger:".pista",start:"top top",end:"bottom bottom",scrub:.5}})
-    .to(estado,{f:TOTAL-1,duration:1,ease:"none",onUpdate:desenha},0)
-    .to(".fala.um",{autoAlpha:0,y:-40,duration:.1},.42)
-    .fromTo(".fala.dois",{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.12,immediateRender:false},.58);
-  document.querySelectorAll(".cafe").forEach(s=>{
-    gsap.from(s.querySelector(".foto"),{yPercent:12,scale:.94,transformOrigin:"50% 100%",ease:"none",scrollTrigger:{trigger:s,start:"top bottom",end:"top top",scrub:true,invalidateOnRefresh:true}});
-  });
+function monta(c){
+  const d = document.createElement("div"); d.className = "cena";
+  const voam = [...c.ing, "grao-1", "grao-2", "grao-3", c.ing[0]].slice(0,7);
+  d.innerHTML = `<img class="pacote" src="img/p/${c.id}.webp" alt="Pacote do café ${c.nome} com grãos e ingredientes saindo dele">` +
+    `<div class="voam" aria-hidden="true">${voam.map((n,i)=>{const [x,y,w]=LUGARES[i];return `<span class="item" style="--x:${x}%;--y:${y}%;--w:${n.startsWith("grao")?38+i*2:w}px;--d:${3+i%3}s;--a:-${i*.7}s"><img src="img/i/${n}.webp" alt=""></span>`}).join("")}</div>`;
+  return d;
 }
+const move = (el,de,para,op) => el.animate([de,para],{duration:op?.t??650,delay:op?.delay??0,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"});
+
+function vai(i, lado){
+  i = (i + N) % N;
+  if(i === atual) return;
+  lado = lado || (i > atual ? 1 : -1);
+  const c = CAFES[i], velha = cenaViva, nova = monta(c);
+  atual = i; cenaViva = nova; palco.append(nova);
+  vit.style.setProperty("--bg", c.bg); vit.style.setProperty("--tx", c.tx);
+  document.querySelector('meta[name="theme-color"]').content = c.bg;
+  if(velha){
+    if(calmo.matches) velha.remove();
+    else {
+      const sai = velha.animate([{opacity:1,transform:"translateX(0)"},{opacity:0,transform:`translateX(${-lado*45}%) rotate(${-lado*5}deg)`}],{duration:380,easing:"cubic-bezier(.4,0,.6,1)",fill:"forwards"});
+      sai.onfinish = sai.oncancel = () => velha.remove();
+      setTimeout(()=>velha.remove(), 600);
+      move(nova.querySelector(".pacote"),{opacity:0,transform:`translateX(${lado*60}%) rotate(${lado*9}deg)`},{opacity:1,transform:"none"});
+      nova.querySelectorAll(".item").forEach((el,k)=>move(el,{opacity:0,transform:`translateX(${lado*(120+k*30)}px) scale(.6)`},{opacity:1,transform:"none"},{t:800,delay:60+k*40}));
+    }
+  }
+  $(".fantasma").textContent = c.nome.split(" ")[0];
+  $(".conta").innerHTML = `${String(i+1).padStart(2,"0")}<small>/ ${String(N).padStart(2,"0")}</small>`;
+  $(".linha-nome").textContent = i < 3 ? "Linha Raiz" : "Linha Premium";
+  $(".painel h1").textContent = c.nome;
+  $(".selo").textContent = c.selo;
+  $(".desc").textContent = c.desc;
+  $("dl").innerHTML = c.f.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const p = $(".pedir"); p.href = pedido(c); p.textContent = `Pedir o ${c.nome}`;
+  document.querySelectorAll(".ponto").forEach((b,k)=>b.setAttribute("aria-current", k===i));
+  // deixa os vizinhos já baixados
+  [i+1,i-1].forEach(k=>{const v=CAFES[(k+N)%N]; new Image().src=`img/p/${v.id}.webp`; v.ing.forEach(n=>new Image().src=`img/i/${n}.webp`)});
+}
+
+$(".pontos").innerHTML = CAFES.map(c=>`<button type="button" class="ponto" aria-label="${c.nome}"></button>`).join("");
+$(".pontos").addEventListener("click",e=>{const b=e.target.closest(".ponto"); if(b) vai([...b.parentNode.children].indexOf(b))});
+document.querySelectorAll(".seta").forEach(b=>b.addEventListener("click",()=>vai(atual + +b.dataset.passo, +b.dataset.passo)));
+addEventListener("keydown",e=>{ if(scrollY > innerHeight/2) return; if(e.key==="ArrowRight") vai(atual+1,1); if(e.key==="ArrowLeft") vai(atual-1,-1) });
+let x0 = null, y0 = 0;
+palco.addEventListener("pointerdown",e=>{x0=e.clientX; y0=e.clientY});
+addEventListener("pointerup",e=>{ if(x0===null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+  if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) vai(atual+(dx<0?1:-1), dx<0?1:-1) });
+addEventListener("pointercancel",()=>x0=null);
+palco.addEventListener("dragstart",e=>e.preventDefault());
+vai(0);
 </script>
 </body>
 </html>
